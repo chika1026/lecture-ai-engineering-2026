@@ -18,7 +18,10 @@
 
 <!-- 基礎・実装・発展のどれか1つに取り組めば完了です。 -->
 
-- 取り組んだレベル：基礎 / 実装 / 発展
-- やったこと：
+- 取り組んだレベル：基礎
+- やったこと：`app/mcp_server.py` の TODO の下に `server.tool()(tools.get_lecture_summary)` を 1 行だけ追加し、エージェント側（`app/mcp_servers.json`・`app/mcp_agent.py`）は変更せずにツール一覧・質問応答・テストを確認した。
 - 結果：
-- 気づき・疑問：
+  - `uv run python -m app.mcp_agent --list-tools`：モデルに見えているツールに `glossary_get_lecture_summary` が追加された（7個 → 8個）。
+  - `uv run python -m app.mcp_agent --trace "第2回では何を学びますか？"`：`[tool call]   glossary_get_lecture_summary({'lecture': 2})` が呼ばれ、第2回「ファインチューニングとLoRA」の内容が正しく返った（入力 5,942 tokens / 出力 287 tokens / モデル応答 2 回）。
+  - `uv run pytest -q`：`21 passed`（全件通過）。
+- 気づき・疑問：エージェントは起動時に MCP サーバーへ公開ツール一覧を問い合わせるため、サーバー側に関数を 1 行登録するだけでクライアント側を変えずに機能追加できると分かった。関数の docstring と型ヒントがそのまま MCP 経由でモデルへの説明文・引数スキーマになる点も理解できた。
